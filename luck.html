@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tap for Luck 🍀</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #fff1f7, #e0f7fa);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Poppins", "Comic Sans MS", cursive;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 30px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        text-align: center;
+        animation: popIn 1s ease;
+    }
+
+    h1 {
+        color: #ff6f91;
+        margin-bottom: 20px;
+    }
+
+    button {
+        font-size: 1.4rem;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 50px;
+        background: #7ed957;
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        transition: transform 0.2s;
+    }
+
+    button:active {
+        transform: scale(0.9);
+    }
+
+    .message {
+        margin-top: 25px;
+        font-size: 1.5rem;
+        color: #444;
+        display: none;
+        animation: fadeIn 1s ease;
+    }
+
+    .sparkle {
+        position: absolute;
+        font-size: 22px;
+        animation: floatUp 3s linear forwards;
+    }
+
+    @keyframes popIn {
+        from { transform: scale(0); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-200px);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Need some luck? 🍀</h1>
+    <button onclick="giveLuck()">Tap for Luck 🍀</button>
+    <div class="message" id="msg">Good luck! You’ve got this 🌈💪</div>
+</div>
+
+<script>
+    function giveLuck() {
+        document.getElementById("msg").style.display = "block";
+
+        const icons = ["✨","💖","🍀","🌸","⭐"];
+        for (let i = 0; i < 15; i++) {
+            const sparkle = document.createElement("div");
+            sparkle.className = "sparkle";
+            sparkle.innerText = icons[Math.floor(Math.random() * icons.length)];
+            sparkle.style.left = Math.random() * 100 + "vw";
+            sparkle.style.bottom = "0px";
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => sparkle.remove(), 3000);
+        }
+    }
+</script>
+
+</body>
+</html>
